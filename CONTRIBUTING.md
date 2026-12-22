@@ -28,6 +28,8 @@ Thanks for helping grow this collection. The repository is meant to scale, so th
 4. Add the plugin as a package in [`release-please-config.json`](./release-please-config.json) and to [`.release-please-manifest.json`](./.release-please-manifest.json) with the version `0.0.0`.
 5. Add the plugin to the table at the top of the root `README.md`.
 
+Exception: `skills/engineering/pstack` is a fork that keeps its upstream layout (`skills/<skill>/SKILL.md`). Its skills link to each other and to `docs/harness/`, so they work only when the whole plugin is installed, not through skills.sh. To change or update it, follow the `pstack` section of [`CLAUDE.md`](./CLAUDE.md).
+
 One plugin equals one use case. Its skills share a command prefix, so `/<use-case>:<skill-name>`.
 
 ## Skill guidelines

@@ -41,6 +41,19 @@
         "planning",
         "issues"
       ]
+    },
+    {
+      "name": "pstack",
+      "source": "./skills/engineering/pstack",
+      "description": "Rigorous engineering workflows for coding agents: a fork of Lauren Tan's pstack, adapted to Claude Code in Conductor. Never merges pull requests.",
+      "category": "engineering",
+      "keywords": [
+        "pstack",
+        "workflow",
+        "engineering",
+        "conductor",
+        "subagents"
+      ]
     }
   ]
 }
