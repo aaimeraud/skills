@@ -2,6 +2,8 @@
 name: no-prose
 description: "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose."
 disable-model-invocation: true
+metadata:
+  internal: true
 ---
 
 # No prose
@@ -19,6 +21,8 @@ List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAU
 ## 2. Enforce first and delete dead prose
 
 Apply the **principle-encode-lessons-in-structure** skill before ablating any prose.
+
+Propose the deletions in this step and in step 4, and wait for approval before you make them. Never touch `~/.claude`, and never remove a safety, permission or version-control rule.
 
 1. Delete claims that restate code, types, package scripts, or rules an existing linter or compiler check already enforces.
 2. Convert remaining mechanically enforceable claims in scope into types, typed APIs, lints whose error messages name the replacement, or tests. Verify each new check fails on a real violation, then delete the replaced prose completely. Never leave duplicate prose beside the check.
@@ -38,11 +42,11 @@ Follow the [Eval playbook](../poteto-mode/playbooks/eval.md) of the **poteto-mod
    - Condition B has domain-only instructions.
    - Condition C has minimal root instructions only, with zero skills and zero extra docs.
 4. Audit every run's raw transcript for actual file opens and leaks. Distinguish files the agent actually opened from files merely sitting in the system prompt, and flag any cross-condition read of git history, sibling branches, or other runs.
-5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge model from another vendor, counterbalancing order for pairwise comparisons.
+5. Grade blinded diffs and built artifacts only. Strip branch names, commit SHAs, and agent notes before grading. Score with automated probe tests plus a separate judge, picked from the Models table in [conductor.md](../../docs/harness/conductor.md), counterbalancing order for pairwise comparisons.
 
 ## 4. Report, prune by the rule, and encode failures
 
 1. Report the scorecard across Conditions A, B, and C with medians, replicate spreads, probe pass rates, and byte sizes before and after.
 2. List every doc and skill that was never opened, every leak or blinding defect found in transcripts or artifacts, and every case where extra text helped or hurt.
-3. Delete every doc, rule, or skill that fails the pre-registered prune rule. Never rationalize keeping prose that missed the bar.
+3. Propose the deletions and wait for approval: every doc, rule, or skill that fails the pre-registered prune rule. Never rationalize keeping prose that missed the bar.
 4. Convert every recurring failure mode seen across replicates into a test, type, or lint instead of adding new prose.

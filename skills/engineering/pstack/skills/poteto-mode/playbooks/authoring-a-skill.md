@@ -2,8 +2,8 @@
 
 **You own the skill's voice.**
 
-1. Use the **create-skill** skill (Cursor's built-in for authoring SKILL.md files).
-2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve.
+1. Use `writing-for-agents` or `skill-creator` when one is installed.
+2. Validate the skill: frontmatter has `name` and `description`, referenced files exist, cross-skill links resolve. Run `claude plugin validate` on a plugin.
 3. Test cases if structural. Skip if subjective.
 4. Run **Opening a PR**.
 

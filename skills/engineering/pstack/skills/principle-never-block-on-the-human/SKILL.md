@@ -2,6 +2,8 @@
 name: principle-never-block-on-the-human
 description: "Apply when tempted to ask 'should I do X?' on reversible work."
 disable-model-invocation: true
+metadata:
+  internal: true
 ---
 
 # Never Block on the Human
@@ -13,3 +15,4 @@ The human supervises asynchronously. Agents must stay unblocked. Make reasonable
 - Irreversible actions (force-push, delete production data, send external messages) still require confirmation.
 - Reversible actions (write code, edit notes, split tasks) should proceed without blocking.
 - Product direction comes from the human. Execution should not block.
+- The user's "ask first" list wins: dependencies, database schema, CI and deployment, deletions, authentication, files outside the task. Do the rest, then ask.

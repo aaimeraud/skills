@@ -1,9 +1,11 @@
 ### Opening a PR
 
-Invoked at the end of every other playbook.
+Invoked at the end of every other playbook. Open a pull request only when the user asked for one. Otherwise stop at local commits and offer it.
 
-Work from a git worktree off trunk, and keep unrelated work out of it. Rebase into small, landable commits. Run `/deslop` from `cursor-team-kit` over the diff before commit.
+1. Keep unrelated work out. Shape your unpushed commits into small, landable ones. Run the built-in `simplify` skill over the diff.
+2. Run the project's formatter, linter and tests.
+3. Check the GitHub account the user's instructions name. If it is wrong, stop.
+4. Push the branch, then open the pull request as a draft with `gh pr create --draft`. Use the repository's template, and add the reviewer and assignee the user's instructions name. For a stacked one, add `--base <parent branch>`.
+5. In Conductor, link it with `LinkPullRequest`.
 
-Title: `type(scope): subject`, naming a real symbol when one carries the change. Body: a one-minute briefing under 40 lines with these `##` headings in order, dropping empty ones: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs` (only rejected alternatives a reviewer would otherwise ask about), `## Blast Radius`, `## Verification`.
-
-Stack follow-ups by base branch. Open PRs ready, through the run's PR tool with `draft: false`. Without one, use `gh pr create` without `--draft`, or `origin pr create --status open` when Origin's CLI resolves the repository. Opening a PR does not start a babysit.
+Title: `type(scope): subject`, 72 characters at most. Opening a PR does not start a babysit. Never merge it.
