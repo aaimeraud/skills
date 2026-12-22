@@ -11,6 +11,7 @@
 | [education](./skills/education/) | `homework` | Studying: reviewing homework and exercises without giving away the answers. |
 | [education](./skills/education/) | `mentor` | Learning by building: a mentor for personal coding projects, with the task read from Linear. |
 | [project-management](./skills/project-management/) | `linear` | Planning: turning a discussion into a Linear project, milestones and issues. |
+| [engineering](./skills/engineering/) | `pstack` | Building software: rigorous workflows for coding agents, a fork of Lauren Tan's pstack for Conductor. |
 
 Each topic folder holds one plugin per use case. New topics are added under [`skills/`](./skills/). See [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the layout.
 
@@ -34,6 +35,8 @@ Requires Node.js 22.20 or later. Install every skill in the collection at once:
 ```shell
 npx skills add aaimeraud/skills --all
 ```
+
+This leaves out `pstack`, whose skills depend on each other and work only as a Claude Code plugin. For the same reason, do not copy its skill folders by hand.
 
 ### Manual
 
@@ -96,6 +99,16 @@ Creates a Linear project from a planning discussion, with milestones, documents 
 | --- | --- |
 | `/linear:plan-to-project` | Drafts the outline in the conversation language, then creates the project, milestones, documents and issues after approval. |
 
+### engineering: pstack
+
+A fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, adapted to Claude Code in Conductor. It has 54 skills, listed in its [`README.md`](./skills/engineering/pstack/README.md). It never merges a pull request.
+
+| Command | What it does |
+| --- | --- |
+| `/pstack:poteto-mode <task>` | Matches the task to a playbook, runs it, and proves the result. |
+| `/pstack:poteto-help <question>` | Helps you pick the right skill and word the prompt. |
+| `/pstack:how <subsystem>` | Explains how code works, without changing it. |
+
 ## Releases
 
 Each plugin is versioned and released on its own. After a change is merged into `main`, release-please opens a release PR with the changelog and the new version. Merging that PR creates the tag and the GitHub Release. The changelog for each plugin is in its folder, for example [`skills/education/homework/CHANGELOG.md`](./skills/education/homework/CHANGELOG.md), once the first release is out.
@@ -106,4 +119,4 @@ See [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ## License
 
-Distributed under the [MIT License](./LICENSE).
+Distributed under the [MIT License](./LICENSE). `skills/engineering/pstack` is copyright Lauren Tan, under its own [MIT license file](./skills/engineering/pstack/LICENSE).

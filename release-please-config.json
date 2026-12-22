@@ -37,6 +37,18 @@
           "jsonpath": "$.version"
         }
       ]
+    },
+    "skills/engineering/pstack": {
+      "release-type": "simple",
+      "package-name": "pstack",
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": ".claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        }
+      ]
     }
   }
 }
